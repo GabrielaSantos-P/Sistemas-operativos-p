@@ -144,57 +144,6 @@ void SJF(Process p[], int n) {
 // ROUND ROBIN
 // ==========================================
 
-void RoundRobin(Process p[], int n) {
-    printf("\n========== ALGORITMO ROUND ROBIN ==========\n");
-
-    int quantum;
-
-    printf("Ingrese el quantum: ");
-    scanf("%d", &quantum);
-
-    if (quantum <= 0) {
-        printf("Quantum invalido.\n");
-        return;
-    }
-
-    int tiempo = 0;
-    int completados = 0;
-
-    while (completados < n) {
-        int ejecuto = 0;
-
-        for (int i = 0; i < n; i++) {
-            if (p[i].remainingTime > 0 &&
-                p[i].arrivalTime <= tiempo) {
-
-                ejecuto = 1;
-
-                if (p[i].remainingTime > quantum) {
-                    tiempo += quantum;
-                    p[i].remainingTime -= quantum;
-                } else {
-                    tiempo += p[i].remainingTime;
-                    p[i].remainingTime = 0;
-
-                    p[i].completionTime = tiempo;
-
-                    p[i].turnaroundTime =
-                        tiempo - p[i].arrivalTime;
-
-                    p[i].waitingTime =
-                        p[i].turnaroundTime - p[i].burstTime;
-
-                    completados++;
-                }
-            }
-        }
-
-        if (!ejecuto)
-            tiempo++;
-    }
-
-    resultados(p, n);
-}
 
 // ==========================================
 // SEMAFOROS
