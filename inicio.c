@@ -137,8 +137,7 @@ void SJF(Process p[], int n) {
         completados++;
     }
 
-    resultados(p, n);
-}
+    
 
 // ==========================================
 // ROUND ROBIN
